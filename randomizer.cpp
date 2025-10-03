@@ -1,6 +1,9 @@
 #include "modules/randomizer.hpp"
 #include "modules/param_editor.hpp"
 #include "modules/utils.hpp"
+#include "object_ids.hpp"
+#include "common.hpp"
+
 namespace randomizer{
 
 namespace paths{
@@ -11,42 +14,6 @@ namespace paths{
     const std::filesystem::path out_folder ="Param";
     const std::filesystem::path cheatsheet_folder = "cheatsheets/enemies";
 }
-
-namespace common{
-    std::vector<std::tuple<u64,std::string,std::string,s32,float>> map_names{
-        {10020000,"m10_02_00_00","Things Betwixt",200,2.1f},
-        {10040000,"m10_04_00_00","Majula",300,2.0f},
-        {10100000,"m10_10_00_00","Forest of Fallen Giants",250,2.0f},
-        {10140000,"m10_14_00_00","Brightstone Cove Tseldora",800,1.5f},
-        {10150000,"m10_15_00_00","Aldia's Keep",1800,1.4f},
-        {10160000,"m10_16_00_00","The Lost Bastille & Belfy Luna",600,1.7f},
-        {10170000,"m10_17_00_00","Harvest Valley & Earthen Peak",600,1.7f},
-        {10180000,"m10_18_00_00","No-man's Wharf",400,1.8f},
-        {10190000,"m10_19_00_00","Iron Keep & Belfry Sol",800,1.5f},
-        {10230000,"m10_23_00_00","Huntsman's Copse & Undead Purgatory",400,1.8f},
-        {10250000,"m10_25_00_00","The Gutter & Black Gulch",750,1.6f},
-        {10270000,"m10_27_00_00","Dragon Aerie & Shrine",1700,1.4f},
-        {10290000,"m10_29_00_00","Majula <=> Shaded Woods",350,1.9f},
-        {10300000,"m10_30_00_00","Heide's Tower <=> No-man's Wharf",400,1.8f},
-        {10310000,"m10_31_00_00","Heide's Tower of Flame",350,1.8f},
-        {10320000,"m10_32_00_00","Shaded Woods & Shrine of Winter",550,1.7f},
-        {10330000,"m10_33_00_00","Doors of Pharros",600,1.7f},
-        {10340000,"m10_34_00_00","Grave of Saints",600,1.7f},
-        {20100000,"m20_10_00_00","Giant memories",1700,1.4f},
-        {20110000,"m20_11_00_00","Shrine of Amana",1300,1.4f},
-        {20210000,"m20_21_00_00","Drangleic Castle & Throne",1100,1.4f},
-        {20240000,"m20_24_00_00","Undead Crypt",1500,1.4f},
-        {20260000,"m20_26_00_00","Dragon Memories",9999,1.4f},
-        {40030000,"m40_03_00_00","Dark Chasm of Old",9999,1.4f},
-        {50350000,"m50_35_00_00","Shulva, Sanctum City",2000,1.4f},
-        {50360000,"m50_36_00_00","Brume Tower",2000,1.4f},
-        {50370000,"m50_37_00_00","Frozen Eleum Loyce",2000,1.4f},
-        {50380000,"m50_38_00_00","Memory of the King",9999,1.4f}
-    };
-
-    std::string boss_log;
-};
-
 
 enum class EntityType:uint8_t{
     UNKNOWN,
@@ -479,6 +446,9 @@ void test_location_generator_parity(const GameData& map_data){
 }
 
 bool load_enemy_table(EnemyTable& enemy_table,GameData& map_data){
+    using EnemyID = ObjectID::EnemyID;
+    using MapID = ObjectID::MapID;
+    using NPCID = ObjectID::NPCID;
     std::cout<<"Loading enemy table\n";
     const std::filesystem::path enemies_filepath{paths::enemies/"enemies.txt"};
     const std::filesystem::path bosses_filepath {paths::enemies/"bosses.txt"};
@@ -593,35 +563,35 @@ bool load_enemy_table(EnemyTable& enemy_table,GameData& map_data){
                     std::cout<<v.regist.enemy_id<<" "<<v.regist.logic_id<<" "<<v.regist.default_logic_id<<" "<<v.regist.spawn_state<<" "<<(int)v.regist.display_group<<" "<<(int)v.regist.draw_group<<" "<<v.ai_think<<'\n';
                 }
                 
-                if(variation.id==333000)variation.instances.pop_back();//Bad Velstatd instance
-                if(variation.id==324000)variation.instances.pop_back();//Bad Belfry Gargoyle instance
+                if(variation.id==EnemyID::BAD_VELSTATD)variation.instances.pop_back();//Bad Velstatd instance
+                if(variation.id==EnemyID::BAD_BELFRY_GARGOYALE)variation.instances.pop_back();//Bad Belfry Gargoyle instance
     
             }
-            if(enemy_id==6191){//Executioner chariot
+            if(enemy_id==EnemyID::EXECUTIONERS_CHARIOT){//Executioner chariot
                 for(auto& instance:variation.instances){
                     instance.regist.logic_id=619120;
                 }
-            }else if(enemy_id==2120){//Guardian dragon
+            }else if(enemy_id==EnemyID::GUARDIAN_DRAGON){//Guardian dragon
                 for(auto& instance:variation.instances){
                     instance.regist.logic_id=212020;
                 }
-            }else if(enemy_id==3240){//Belfry Gargoyle
+            }else if(enemy_id==EnemyID::BELFRY_GARGOYALE){//Belfry Gargoyle
                 //Swap its ai with the one from Aldias so it reacts immediatly
                 for(auto& instance:variation.instances){
                     instance.regist.logic_id=324020;
                     instance.regist.spawn_state=2;
                 }
-            }else if(enemy_id==3250){//Ruin Sentinel
+            }else if(enemy_id==EnemyID::RUIN_SENTINEL){//Ruin Sentinel
                 //Swap ai with the one from Drangleic Castle
                 for(auto& instance:variation.instances){
                     instance.regist.logic_id=325020;
                 }
-            }else if(enemy_id==6115){//Dragonrider
+            }else if(enemy_id==EnemyID::DRAGONRIDER){//Dragonrider
                 for(auto& instance:variation.instances){
                     instance.regist.logic_id=611020;
                     instance.regist.spawn_state=0;
                 }
-            }else if(enemy_id==6900){//Ivory King 
+            }else if(enemy_id==EnemyID::IVORY_KING){//Ivory King 
                 //Prevent him from walking out of bounds
                 for(auto& instance:variation.instances){
                     instance.regist.spawn_state=1;
@@ -709,23 +679,23 @@ bool load_enemy_table(EnemyTable& enemy_table,GameData& map_data){
     reposition_file.close();
 
     {
-        std::vector<std::pair<u64,u64>> npcs=
+        const std::vector<std::pair<u64,u64>> npcs=
         {
-            {10040000,70050007},//Hemerald Herald Majula
-            {10040000,75400000},//Melentia Majula
-            {10040000,76100002},//Mauhglin Majula
-            {10040000,70450000},//Gilligan Majula
-            {10040000,76400002},//Lenigrast Majula
-            {10040000,76600000},//Carillion Majula
-            {10040000,76300000},//Rosabeth Majula
-            {10040000,74100000},//Blue covenant guy Majula      
-            {10040000,76200000},//Chloanne
-            {10020000,72300000},//Milibeth
-            {10320000,72500000},//Darkdiver Grandahl
-            {10320000,77600000},//Ornifex
-            {10160000,76430002},//McDuff
-            {10160000,75200000}//Lucatiel
-            //{50370000,65800000},//Alsanna -> Disables nearby bonfires?
+            {MapID::MAJULA,NPCID::EMERALD_HEARALD},
+            {MapID::MAJULA,NPCID::MELENTIA},
+            {MapID::MAJULA,NPCID::MAUHGLIN},
+            {MapID::MAJULA,NPCID::GILLIGAN},
+            {MapID::MAJULA,NPCID::LENIGRAST},
+            {MapID::MAJULA,NPCID::CARILLION},
+            {MapID::MAJULA,NPCID::ROSABETH},
+            {MapID::MAJULA,NPCID::TARGRAY},     
+            {MapID::MAJULA,NPCID::CHLOANNE},
+            {MapID::THINGS_BETWIXT,NPCID::MILIBETH},
+            {MapID::SHADED_WOODS,NPCID::GRANDAHL},
+            {MapID::SHADED_WOODS,NPCID::ORNIFEX},
+            {MapID::LOST_BASTILLE,NPCID::MCDUFF},
+            {MapID::LOST_BASTILLE,NPCID::LUCATIEL}
+            //{MapID::ELEUM_LOYCE,NPCID::ALSANNA},// Disables nearby bonfires?
         };
 
         for(const auto& [map_id,npc_id]:npcs){
@@ -1514,7 +1484,7 @@ void randomize_bosses(GameData& map_data,EnemyTable& enemy_table,const Config& c
 
 void set_belfry_rush(GameData& map_data,const Config& config){
     for(auto&map:map_data){
-        if(map.id==10160000){
+        if(map.id==ObjectID::MapID::LOST_BASTILLE){
             if(!get_settings(map.id,config).randomize)continue;
             auto& generator = map.generator;
             u32 event_id = 116020093;//116020092 is the gargoyles fog gate
@@ -1541,9 +1511,19 @@ void set_belfry_rush(GameData& map_data,const Config& config){
 }
 
 void easy_congregation(GameData& map_data,const Config& config){
-    std::vector<u64> congregation_ids{2520,2521,2522,2530,2531,2532,2533,2534};
+    using EnemyID = ObjectID::EnemyID;
+    std::vector<u64> congregation_ids{
+        EnemyID::CONGREGATION_0,
+        EnemyID::CONGREGATION_1,
+        EnemyID::CONGREGATION_2,
+        EnemyID::CONGREGATION_3,
+        EnemyID::CONGREGATION_4,
+        EnemyID::CONGREGATION_5,
+        EnemyID::CONGREGATION_6,
+        EnemyID::CONGREGATION_7
+    };
     for(auto& map:map_data){
-        if(map.id!=10140000)continue;
+        if(map.id!=ObjectID::MapID::BRIGHT_COVE)continue;
         MapSetting settings = get_settings(map.id,config);
         if(!settings.randomize) continue;
         auto& generator = map.generator;
@@ -1653,10 +1633,11 @@ bool write_final_params(GameData& data,EnemyTable& enemy_table,bool devmode){
 }
 
 void restore_zone_limit_defaults(Config& config){
+    using MapID = ObjectID::MapID;
     for(auto& map:config.map_settings){
-        if     (map.map_id==10160000||map.map_id==10150000) map.enemy_limit=8;
-        else if(map.map_id==10100000)                       map.enemy_limit=9;
-        else                                                map.enemy_limit=10;
+        if     (map.map_id==MapID::LOST_BASTILLE || map.map_id==MapID::ALDIA_KEEP) map.enemy_limit=8;
+        else if(map.map_id==MapID::FOREST_GIANTS)                                  map.enemy_limit=9;
+        else                                                                       map.enemy_limit=10;
         map.randomize=true;
     }
 }
@@ -1731,6 +1712,8 @@ void write_configfile(Config& config){
 }
 
 bool read_configfile(Config& config){
+    using EnemyID = ObjectID::EnemyID;
+
     config.randomize_enemies=true; 
     config.randomize_mimics=true;
     config.randomize_lizards=true;
@@ -1771,7 +1754,12 @@ bool read_configfile(Config& config){
     config.replace_npcs=true;
     config.write_cheatsheet=true;
     config.seed=random::integer<u64>(0u,999999999999999u,random::m_gen);
-    config.banned_enemies = {2130,2131,2261,6000};
+    config.banned_enemies = {
+        EnemyID::CRYSTAL_LIZARD,
+        EnemyID::RED_CRYSTAL_LIZARD,
+        EnemyID::ROYAL_RAT_VANGUARD,
+        EnemyID::ANCIENT_DRAGON
+    };
     for(const auto& entry:common::map_names){
         MapSetting s;
         s.enemy_limit=10;
