@@ -1,6 +1,8 @@
-#include "modules/item_rando.hpp"
-#include "modules/param_editor.hpp"
-#include "modules/utils.hpp"
+#include "item_rando.hpp"
+#include "param_editor.hpp"
+#include "object_ids.hpp"
+#include "common.hpp"
+//#include "utils.hpp"
 
 namespace item_rando{
 //This thing is used to place the keys so no softlocks happen
@@ -1388,9 +1390,9 @@ bool place_graph_key_items(ItemRandoData& lots,ItemRandoConfig& config){
         }
         LotData ld;
         ld.item_id =item_id;
-        if(ld.item_id==60537000){//Branches
+        if(ld.item_id==ObjectID::ItemID::BRANCH_YORE){
             ld.amount=25u;
-        }else if(ld.item_id==60536000){//Pharros
+        }else if(ld.item_id==ObjectID::ItemID::PHARROS_LOCKSTONE){
             ld.amount=50u;
         }else{
             ld.amount=1u;
@@ -1432,6 +1434,7 @@ bool place_rest_keys(ItemRandoData& lots,ItemRandoConfig& config){
     return true;
 }
 void place_shop_items(ItemRandoData& lots,ItemRandoConfig& config){
+    using ItemID = ObjectID::ItemID;
     auto& shops = lots.shops; 
     std::mt19937_64 generator(config.seed);
     // std::cout<<"Straid: "<<shops.straid_trades.size()<<" Ornifex:"<<shops.ornifex_trades.size()<<" Common: "<<shops.common.size()<<'\n';
@@ -1478,8 +1481,43 @@ void place_shop_items(ItemRandoData& lots,ItemRandoConfig& config){
     std::shuffle(shop_index.begin(),shop_index.end(),generator);
 
     if(config.infinite_shop_slots){
-        std::vector<s32> infinite_items={    
-        60970000,60975000,60980000,60990000,61000000,61030000,60151000,60350000,60240000,60250000,60260000,60270000,60280000,60290000,60570000,60910000,60920000,60430000,60760000,60770000,60780000,60790000,60800000,60810000,60820000,60830000,60930000,60940000,60950000,60960000,60870000,60880000,60900000,60010000};
+        std::vector<s32> infinite_items = {    
+            ItemID::TITANITE_SHARD,
+            ItemID::TITANITE_LARGE,
+            ItemID::TITANITE_CHUNK,
+            ItemID::TITANITE_SLAB,
+            ItemID::TITANITE_TWINKLING,
+            ItemID::PETRIFIED_DRAGON_BONE,
+            ItemID::HUMAN_EFFIGY,
+            ItemID::HOMEWARD_BONE,
+            ItemID::RESIN_MAGIC,
+            ItemID::RESIN_LIGHTNING,
+            ItemID::RESIN_FIRE,
+            ItemID::RESIN_DARK,
+            ItemID::RESIN_POISON,
+            ItemID::RESIN_BLEED,
+            ItemID::FIREBOMB,
+            ItemID::WOOD_BOLT,
+            ItemID::HEAVY_BOLT,
+            ItemID::FLAME_BUTTERFLY,
+            ItemID::WOOD_ARROW,
+            ItemID::IRON_ARROW,
+            ItemID::MAGIC_ARROW,
+            ItemID::LIGHTNING_ARROW,
+            ItemID::FIRE_ARROW,
+            ItemID::DARK_ARROW,
+            ItemID::POISON_ARROW,
+            ItemID::LACERATING_ARROW,
+            ItemID::MAGIC_BOLT,
+            ItemID::LIGHTNING_BOLT,
+            ItemID::FIRE_BOLT,
+            ItemID::DARK_BOLT,
+            ItemID::LIGHTNING_GREATARROW,
+            ItemID::FIRE_GREATARROW,
+            ItemID::DESTRUCTIVE_GREATARROW,
+            ItemID::LIFEGEM
+        };
+
         for(const auto& item:infinite_items){
             if(shop_index.empty())break;        
             auto& slot = shops.common[shop_index.back()];
@@ -1507,41 +1545,41 @@ void place_shop_items(ItemRandoData& lots,ItemRandoConfig& config){
     }
     struct ShopConsumable{s32 id;s32 min,max;float price_min,price_max;};
     std::vector<ShopConsumable> consumables{
-        {50880000,2,5,0.5,1.5},{50885000,2,5,0.5,1.5},{51010000,1,3,0.5,1.5},
-        {51020000,1,3,0.5,1.5},{60010000,5,10,0.5,1.5},{60020000,2,5,0.5,1.5},
-        {60030000,1,3,0.5,1.5},{60035000,1,3,0.5,1.5},{60036000,1,3,0.5,1.5},
-        {60040000,2,5,0.5,1.5},{60050000,2,5,0.5,1.5},{60060000,2,5,0.5,1.5},
-        {60070000,5,10,0.5,1.5},{60090000,5,10,0.5,1.5},{60100000,5,10,0.5,1.5},
-        {60105000,1,3,0.5,1.5},{60110000,2,10,0.5,1.5},{60120000,2,10,0.5,1.5},
-        {60151000,2,10,0.5,1.5},{60160000,2,5,0.5,1.5},{60170000,2,5,0.5,1.5},
-        {60180000,2,5,0.5,1.5},{60190000,2,5,0.5,1.5},{60200000,2,5,0.5,1.5},
-        {60210000,2,5,0.5,1.5},{60230000,2,5,0.5,1.5},{60235000,2,5,0.5,1.5},
-        {60236000,2,5,0.5,1.5},{60237000,2,5,0.5,1.5},{60238000,2,5,0.5,1.5},
-        {60239000,1,3,0.5,1.5},{60240000,5,10,0.5,1.5},{60250000,2,10,0.5,1.5},
-        {60260000,2,10,0.5,1.5},{60270000,2,10,0.5,1.5},{60280000,2,10,0.5,1.5},
-        {60290000,2,10,0.5,1.5},{60310000,2,10,0.5,1.5},{60320000,2,10,0.5,1.5},
-        {60350000,2,10,0.5,1.5},{60370000,5,10,0.5,1.5},{60410000,1,5,0.5,1.5},
-        {60430000,3,5,0.5,1.5},{60450000,3,20,0.5,1.5},{60511000,1,2,0.5,1.5},
-        {60530000,3,20,0.5,1.5},{60531000,3,20,0.5,1.5},{60540000,5,20,0.5,1.5},
-        {60550000,5,20,0.5,1.5},{60560000,5,20,0.5,1.5},{60570000,5,20,0.5,1.5},
-        {60575000,5,20,0.5,1.5},{60580000,5,20,0.5,1.5},{60590000,5,20,0.5,1.5},
-        {60595000,5,20,0.5,1.5},{60600000,5,20,0.5,1.5},{60610000,5,20,0.5,1.5},
-        {60620000,5,20,0.5,1.5},{60625000,1,1,0.1,0.5},{60630000,1,1,1.0,2.0},
-        {60640000,1,1,1.0,4.0},{60650000,1,1,1.0,8.0},{60660000,1,1,1.0,10.0},
-        {60670000,1,1,1.0,20.0},{60680000,1,1,1.0,30.0},{60690000,1,1,1.0,50.0},
-        {60700000,1,1,1.0,80.0},{60710000,1,1,1.0,100.0},{60720000,1,1,1.0,200.0},
-        {60760000,20,30,0.5,1.5},{60770000,20,30,0.5,1.5},{60780000,20,30,0.5,1.5},
-        {60790000,20,30,0.5,1.5},{60800000,20,30,0.5,1.5},{60810000,20,30,0.5,1.5},
-        {60820000,20,30,0.5,1.5},{60830000,20,30,0.5,1.5},{60850000,20,30,0.5,1.5},
-        {60870000,20,30,0.5,1.5},{60880000,20,30,0.5,1.5},{60900000,20,30,0.5,1.5},
-        {60910000,20,30,0.5,1.5},{60920000,20,30,0.5,1.5},{60930000,20,30,0.5,1.5},
-        {60940000,20,30,0.5,1.5},{60950000,20,30,0.5,1.5},{60960000,20,30,0.5,1.5},
-        {60970000,1,7,0.5,1.5},{60975000,1,5,0.5,1.5},{60980000,1,3,0.5,1.5},
-        {60990000,1,1,0.5,1.5},{61000000,1,3,0.5,1.5},{61030000,1,3,0.5,1.5},
-        {61060000,1,5,0.5,1.5},{61070000,1,5,0.5,1.5},{61080000,1,5,0.5,1.5},
-        {61090000,1,5,0.5,1.5},{61100000,1,5,0.5,1.5},{61110000,1,5,0.5,1.5},
-        {61130000,1,5,0.5,1.5},{61140000,1,5,0.5,1.5},{61150000,1,5,0.5,1.5},
-        {61160000,1,5,0.5,1.5},{60527000,1,1,0.5,3.f}
+        {ItemID::SILKY_STONE,2,5,0.5,1.5},{ItemID::SILKY_STONE_SMALL,2,5,0.5,1.5},{ItemID::SIMPLETON_SPICE,1,3,0.5,1.5},
+        {ItemID::SIMPLETON_SPICE,1,3,0.5,1.5},{ItemID::LIFEGEM,5,10,0.5,1.5},{ItemID::LIFEGEM_RADIANT,2,5,0.5,1.5},
+        {ItemID::LIFEGEM_OLD,1,3,0.5,1.5},{ItemID::ELIZABETH_SHROOM,1,3,0.5,1.5},{ItemID::DRIED_ROOT,1,3,0.5,1.5},
+        {ItemID::AMBER_HERB, 2,5,0.5,1.5},{ItemID::TWLIGHT_HERB,2,5,0.5,1.5},{ItemID::DUSK_HERB, 2,5,0.5,1.5},
+        {ItemID::POISON_MOSS ,5,10,0.5,1.5},{ItemID::MONASTERY_CHARM,5,10,0.5,1.5},{ItemID::DRAGON_CHARM,5,10,0.5,1.5},
+        {ItemID::DIVINE_BLESSING,1,3,0.5,1.5},{ItemID::ROUGE_WATER,2,10,0.5,1.5},{ItemID::CRIMSON_WATER,2,10,0.5,1.5},
+        {ItemID::HUMAN_EFFIGY,2,10,0.5,1.5},{ItemID::BURR_BLUE,2,5,0.5,1.5},{ItemID::BURR_YELLOW,2,5,0.5,1.5},
+        {ItemID::BURR_ORANGE,2,5,0.5,1.5},{ItemID::DARK_TROCHES,2,5,0.5,1.5},{ItemID::COMMON_FRUIT,2,5,0.5,1.5},
+        {ItemID::RED_TROCHES,2,5,0.5,1.5},{ItemID::TRICLOPS_TROCHES,2,5,0.5,1.5},{ItemID::BALM_OLD,2,5,0.5,1.5},
+        {ItemID::BALM_VINE,2,5,0.5,1.5},{ItemID::BALM_BLACKWEED,2,5,0.5,1.5},{ItemID::BALM_GOLDENFRUIT,2,5,0.5,1.5},
+        {ItemID::BRIGHTBUG,1,3,0.5,1.5},{ItemID::RESIN_MAGIC,5,10,0.5,1.5},{ItemID::RESIN_LIGHTNING,2,10,0.5,1.5},
+        {ItemID::RESIN_FIRE,2,10,0.5,1.5},{ItemID::RESIN_DARK,2,10,0.5,1.5},{ItemID::RESIN_POISON,2,10,0.5,1.5},
+        {ItemID::RESIN_BLEED,2,10,0.5,1.5},{ItemID::GREEN_BLOSSOM,2,10,0.5,1.5},{ItemID::RUSTED_COIN,2,10,0.5,1.5},
+        {ItemID::HOMEWARD_BONE,2,10,0.5,1.5},{ItemID::SILVER_TALISMAN,5,10,0.5,1.5},{ItemID::REPAIR_POWDER,1,5,0.5,1.5},
+        {ItemID::FLAME_BUTTERFLY,3,5,0.5,1.5},{ItemID::PRISM_STONE,3,20,0.5,1.5},{ItemID::PETRIFIED_SOMETHING,1,2,0.5,1.5},
+        {ItemID::ALLURING_SKULL,3,20,0.5,1.5},{ItemID::LOYD_TALISMAN,3,20,0.5,1.5},{ItemID::THROWING_KNIFE,5,20,0.5,1.5},
+        {ItemID::WITCHING_URN,5,20,0.5,1.5},{ItemID::LIGHTNING_URN,5,20,0.5,1.5},{ItemID::FIREBOMB,5,20,0.5,1.5},
+        {ItemID::BLACK_FIREBOMB,5,20,0.5,1.5},{ItemID::HEX_URN,5,20,0.5,1.5},{ItemID::POISON_THROWING_KNIFE,5,20,0.5,1.5},
+        {ItemID::DUNG_PIE,5,20,0.5,1.5},{ItemID::LACERATING_KNIFE,5,20,0.5,1.5},{ItemID::CORROSIVE_URN,5,20,0.5,1.5},
+        {ItemID::HOLY_WATER_URN,5,20,0.5,1.5},{ItemID::SOUL_FADING,1,1,0.1,0.5},{ItemID::SOUL_UNDEAD,1,1,1.0,2.0},
+        {ItemID::SOUL_UNDEAD_LARGE,1,1,1.0,4.0},{ItemID::SOUL_SOLDIER,1,1,1.0,8.0},{ItemID::SOUL_SOLDIER_LARGE,1,1,1.0,10.0},
+        {ItemID::SOUL_KNIGHT,1,1,1.0,20.0},{ItemID::SOUL_KNIGHT_LARGE,1,1,1.0,30.0},{ItemID::SOUL_WARRIOR,1,1,1.0,50.0},
+        {ItemID::SOUL_WARRIOR_LARGE,1,1,1.0,80.0},{ItemID::SOUL_HERO,1,1,1.0,100.0},{ItemID::SOUL_GREAT_HERO,1,1,1.0,200.0},
+        {ItemID::WOOD_ARROW,20,30,0.5,1.5},{ItemID::IRON_ARROW,20,30,0.5,1.5},{ItemID::MAGIC_ARROW,20,30,0.5,1.5},
+        {ItemID::LIGHTNING_ARROW,20,30,0.5,1.5},{ItemID::FIRE_ARROW,20,30,0.5,1.5},{ItemID::DARK_ARROW,20,30,0.5,1.5},
+        {ItemID::POISON_ARROW,20,30,0.5,1.5},{ItemID::LACERATING_ARROW,20,30,0.5,1.5},{ItemID::IRON_GREATARROW,20,30,0.5,1.5},
+        {ItemID::LIGHTNING_GREATARROW,20,30,0.5,1.5},{ItemID::FIRE_GREATARROW,20,30,0.5,1.5},{ItemID::DESTRUCTIVE_GREATARROW,20,30,0.5,1.5},
+        {ItemID::WOOD_BOLT,20,30,0.5,1.5},{ItemID::HEAVY_BOLT,20,30,0.5,1.5},{ItemID::MAGIC_BOLT,20,30,0.5,1.5},
+        {ItemID::LIGHTNING_BOLT,20,30,0.5,1.5},{ItemID::FIRE_BOLT,20,30,0.5,1.5},{ItemID::DARK_BOLT,20,30,0.5,1.5},
+        {ItemID::TITANITE_SHARD,1,7,0.5,1.5},{ItemID::TITANITE_LARGE,1,5,0.5,1.5},{ItemID::TITANITE_CHUNK,1,3,0.5,1.5},
+        {ItemID::TITANITE_SLAB,1,1,0.5,1.5},{ItemID::TITANITE_TWINKLING,1,3,0.5,1.5},{ItemID::PETRIFIED_DRAGON_BONE,1,3,0.5,1.5},
+        {ItemID::FAINT_STONE,1,5,0.5,1.5},{ItemID::BOLT_STONE,1,5,0.5,1.5},{ItemID::FIRE_STONE,1,5,0.5,1.5},
+        {ItemID::DARK_STONE,1,5,0.5,1.5},{ItemID::POISON_STONE,1,5,0.5,1.5},{ItemID::BLEED_STONE,1,5,0.5,1.5},
+        {ItemID::RAW_STONE,1,5,0.5,1.5},{ItemID::MAGIC_STONE,0.5,1.5},{ItemID::MUNDANE_STONE,1,5,0.5,1.5},
+        {ItemID::PALESTONE,1,5,0.5,1.5},{ItemID::BONFIRE_ASCETIC,1,0.5,3.f}
     };
 
     for(auto index:shop_index){
@@ -1816,48 +1854,61 @@ void randomize_classes(ItemRandoData& data,ItemRandoConfig& config){
             }
             specs.weight=0.f;
             specs.max_weight=vitality_to_equipment_load(mclass.vit);
-            specs.max_weight*=(float)config.weight_limit/100.f;
-            for(const auto& e:equipment){
-                if(e==Equipment::Head){
-                    valid_gear(GearPiece::Head,specs,mclass.gear.head);
-                }else if(e==Equipment::Chest){
-                    valid_gear(GearPiece::Chest,specs,mclass.gear.chest);
-                }else if(e==Equipment::Hand){
-                    valid_gear(GearPiece::Arms,specs,mclass.gear.arms);
-                }else if(e==Equipment::Feet){
-                    valid_gear(GearPiece::Legs,specs,mclass.gear.legs);
-                }else if(e==Equipment::RHand){
-                    if(config.allow_twohanding) specs.str*=2;
-                    
-                    if(config.allow_shield_weapon&&config.allow_bows){
-                        valid_gear(GearPiece::RightShieldBow,specs,mclass.gear.right_hand);
-                    }else if(config.allow_shield_weapon){
-                        valid_gear(GearPiece::RightShield,specs,mclass.gear.right_hand);
-                    }else if(config.allow_bows){
-                        valid_gear(GearPiece::RightBow,specs,mclass.gear.right_hand);
-                    }else{
-                        valid_gear(GearPiece::Weapon,specs,mclass.gear.right_hand);
-                    }
-                    //Even if the function doesnt give any weapons you still get a valid type
-                    auto weapon_type = weapon_type_from_id(mclass.gear.right_hand);
-                    if(weapon_type==WeaponType::Bow) mclass.gear.extra_arrow = 60760000;//Wood arrow
-                    else if(weapon_type==WeaponType::Crossbow) mclass.gear.extra_bolt = 60910000;//Wood bolt
-                    else if(weapon_type==WeaponType::Greatbow) mclass.gear.extra_arrow = 60850000;//Iron greatarrow
+            specs.max_weight*=static_cast<float>(config.weight_limit)/100.f;
 
-                    if(config.allow_twohanding) specs.str/=2;
-                }else if(e==Equipment::LHand){
-                    if(random::real(0.f,1.f,generator)>0.5f) continue;//No second weapon for you
-                    if(config.allow_catalysts){
-                        valid_gear(GearPiece::LeftCat,specs,mclass.gear.left_hand);
-                    }else {
-                        valid_gear(GearPiece::Left,specs,mclass.gear.left_hand);
-                    }
-                }else if(e==Equipment::Spell){
-                    if(random::real(0.f,1.f,generator)>0.5f) continue;//No spell for you
-                    valid_gear(GearPiece::Spell,specs,mclass.gear.spell);
-                }else if(e==Equipment::Ring){
-                    if(random::real(0.f,1.f,generator)>0.5f) continue;//No ring for you
-                    valid_gear(GearPiece::Ring,specs,mclass.gear.ring);
+            for(const auto& e:equipment){
+                switch (e) {
+                    case Equipment::Head:
+                        valid_gear(GearPiece::Head,specs,mclass.gear.head);
+                        break;
+                    case Equipment::Chest:
+                        valid_gear(GearPiece::Chest,specs,mclass.gear.chest);
+                        break;
+                    
+                    case Equipment::Hand:
+                        valid_gear(GearPiece::Arms,specs,mclass.gear.arms);
+                        break;
+                    
+                    case Equipment::Feet:
+                        valid_gear(GearPiece::Legs,specs,mclass.gear.legs);
+                        break;
+                    
+                    case Equipment::RHand:
+                        if(config.allow_twohanding) specs.str*=2;
+                        
+                        if(config.allow_shield_weapon&&config.allow_bows){
+                            valid_gear(GearPiece::RightShieldBow,specs,mclass.gear.right_hand);
+                        }else if(config.allow_shield_weapon){
+                            valid_gear(GearPiece::RightShield,specs,mclass.gear.right_hand);
+                        }else if(config.allow_bows){
+                            valid_gear(GearPiece::RightBow,specs,mclass.gear.right_hand);
+                        }else{
+                            valid_gear(GearPiece::Weapon,specs,mclass.gear.right_hand);
+                        }
+                        //Even if the function doesnt give any weapons you still get a valid type
+                        auto weapon_type = weapon_type_from_id(mclass.gear.right_hand);
+                        if(weapon_type==WeaponType::Bow) mclass.gear.extra_arrow = ObjectID::ItemID::WOOD_ARROW;
+                        else if(weapon_type==WeaponType::Crossbow) mclass.gear.extra_bolt = ObjectID::ItemID::WOOD_BOLT
+                        else if(weapon_type==WeaponType::Greatbow) mclass.gear.extra_arrow = ObjectID::ItemID::IRON_GREATARROW
+
+                        if(config.allow_twohanding) specs.str/=2;
+                        break;
+                    case Equipment::LHand:
+                        if(random::real(0.f,1.f,generator)>0.5f) continue;//No second weapon for you
+                        if(config.allow_catalysts){
+                            valid_gear(GearPiece::LeftCat,specs,mclass.gear.left_hand);
+                        }else {
+                            valid_gear(GearPiece::Left,specs,mclass.gear.left_hand);
+                        }
+                        break;
+                    case Equipment::Spell:
+                        if(random::real(0.f,1.f,generator)>0.5f) continue;//No spell for you
+                        valid_gear(GearPiece::Spell,specs,mclass.gear.spell);
+                        break;
+                    case Equipment::Ring:
+                        if(random::real(0.f,1.f,generator)>0.5f) continue;//No ring for you
+                        valid_gear(GearPiece::Ring,specs,mclass.gear.ring);
+                        break;
                 }
             }
         }
@@ -1865,44 +1916,45 @@ void randomize_classes(ItemRandoData& data,ItemRandoConfig& config){
 }
 void randomize_starting_gifts(ItemRandoData& data,ItemRandoConfig& config){
     using ItemPack = std::vector<Item>;
-    std::vector<ItemPack> gifts={
-        {{60010000,25}},//Lifegems
-        {{60020000,10}},//Big lifegems
-        {{60350000,30}},//Homeward bones
-        {{60590000,50}},//Poison Throwing Knife
-        {{60820000,75}},//Poison arrow
-        {{60940000,75}},//Lighting bolt
-        {{60575000,10},{60570000,30}},//Firebombs
-        {{60720000,1}},//Soul of great hero
-        {{60700000,1}},//Soul of brave warrior
-        {{60660000,1}},//Soul of soldier
-        {{60151000,20}},//Human effigy
-        {{60160000,10},{60170000,10},{60180000,10}},//Resistance blurrs
-        {{60240000,4},{60250000,4},{60260000,4}},//Magic, fire, lighting resins
-        {{60270000,4},{60280000,4},{60290000,4}},//Dark, poison, bleed resins
-        {{60525000,2}},//Estus flask shards
-        {{60526000,1}},//Sublime bone dust
-        {{50885000,5}},//Small smooth and silky stone
-        {{50880000,5}},//Smooth and silky stone
-        {{60511000,5}},//Petrified something
-        {{60430000,10},{60420000,50}},//Flame buttefly and torch
-        {{60239000,3}},//Brightbugs
-        {{60410000,10},{60036000,10}},//Repair powder and dried roots
-        {{51010000,10},{51020000,10}},//Simpleton and skeptic spice
-        {{60040000,10},{60050000,10},{60060000,10}},//Magic use restore herbs
-        {{60310000,30}},//Green blossom
-        {{60070000,30}},//Poison moss
-        {{60105000,5}},//Divine blessing
-        {{60538000,3}},//Fire seed
-        {{61030000,5}},//Petrified dragon bone
-        {{61000000,5}},//Twingking titanite
-        {{60990000,1}},//Titanite slab
-        {{60980000,6}},//Titanite chunk
-        {{60975000,6}},//Large titanite shard
-        {{60970000,6}},//Titanite shard
-        {{61060000,1},{61070000,1},{61080000,1},{61090000,1}},//Infusion stones
-        {{61100000,1},{61110000,1},{61130000,1},{61140000,1}},//Infusion stones
-        {{61150000,1},{61160000,1}}//Infusion stones
+    using ItemID = ObjectID::ItemID;
+    std::vector<ItemPack> gifts = {
+        {{ItemID::LIFEGEM, 25}},
+        {{ItemID::LIFEGEM_RADIANT, 10}},
+        {{ItemID::HOMEWARD_BONE, 30}},
+        {{ItemID::POISON_THROWING_KNIFE 50}},
+        {{ItemID::POISON_ARROW 75}},
+        {{ItemID::LIGHTNING_BOLT, 75}},
+        {{ItemID::BLACK_FIREBOMB, 10}, {ItemID::FIREBOMB, 30}},
+        {{ItemID::SOUL_GREAT_HERO, 1}},
+        {{ItemID::SOUL_WARRIOR_LARGE, 1}},
+        {{ItemID::SOUL_SOLDIER_LARGE 1}},
+        {{ItemID::HUMAN_EFFIGY, 20}},
+        {{ItemID::BURR_BLUE, 10}, {ItemID::BURR_YELLOW, 10}, {ItemID::BURR_ORANGE, 10}},
+        {{ItemID::RESIN_MAGIC ,4}, {ItemID::RESIN_FIRE, 4}, {ItemID::RESIN_LIGHTNING, 4}},
+        {{ItemID::RESIN_DARK, 4}, {ItemID::RESIN_POISON, 4}, {ItemID::RESIN_BLEED, 4}},
+        {{ItemID::ESTUS_SHARD 2}},
+        {{ItemID::SUBLIME_DUST, 1}},
+        {{ItemID::SILKY_STONE_SMALL 5}},
+        {{ItemID::SILKY_STONE 5}},
+        {{ItemID::PETRIFIED_SOMETHING, 5}},
+        {{ItemID::FLAME_BUTTERFLY, 10}, {ItemID::TORCH, 50}},
+        {{ItemID::BRIGHTBUG, 3}},
+        {{ItemID::REPAIR_POWDER, 10}, {ItemID::DRIED_ROOT, 10}},
+        {{ItemID::SIMPLETON_SPICE, 10}, {ItemID::SKEPTIC_SPICE, 10}},
+        {{ItemID::AMBER_HERB 10}, {ItemID::TWLIGHT_HERB, 10}, {ItemID::DUSK_HERB 10}},
+        {{ItemID::GREEN_BLOSSOM, 30}},
+        {{ItemID::POISON_MOSS, 30}},
+        {{ItemID::DIVINE_BLESSING, 5}},
+        {{ItemID::FIRE_SEED 3}},
+        {{ItemID::PETRIFIED_DRAGON_BONE, 5}},
+        {{ItemID::TITANITE_TWINKLING, 5}},
+        {{ItemID::TITANITE_SLAB, 1}},
+        {{ItemID::TITANITE_CHUNK, 6}},
+        {{ItemID::TITANITE_LARGE, 6}},
+        {{ItemID::TITANITE_SHARD 6}},
+        {{ItemID::FAINT_STONE, 1}, {ItemID::BOLT_STONE 1}, {ItemID::FIRE_STONE 1}, {ItemID::DARK_STONE, 1}},
+        {{ItemID::POISON_STONE, 1}, {ItemID::BLEED_STONE 1}, {ItemID::RAW_STONE, 1}, {ItemID::MAGIC_STONE 1}},
+        {{ItemID::MUNDANE_STONE, 1}, {ItemID::PALESTONE, 1}}
     };
     std::mt19937_64 generator(config.seed);
     data.starting_gifts.resize(7);
@@ -1977,7 +2029,7 @@ void write_item_params(ItemRandoData& rando_data,ItemRandoConfig& config,bool de
     }
     if(config.melentia_lifegems){
         ShopItem item;
-        item.item_id=60010000;
+        item.item_id=ObjectID::ItemID::LIFEGEM;
         item.unk=500;
         item.enable_flag=203850;
         item.disable_flag=-1;
@@ -2054,14 +2106,14 @@ void write_item_params(ItemRandoData& rando_data,ItemRandoConfig& config,bool de
                     data.left_weapon[0] = mclass.gear.left_hand;
                     data.left_weapon_reinforcement[0] = 0;
                     //No extra items or weapons
-                    data.right_weapon[1] = 3400000;
-                    data.left_weapon[1]  = 3400000;
+                    data.right_weapon[1] = ObjectID::ItemID::EMPTY;
+                    data.left_weapon[1]  = ObjectID::ItemID::EMPTY;
                     for(size_t j=0;j<10;j++){
                         data.item_id[j]=-1;
                         data.item_amount[j]=0;
                     }
                     //Everyone gets 10 lifegems tho
-                    data.item_id[0]=60010000;
+                    data.item_id[0]=ObjectID::ItemID::LIFEGEM;
                     data.item_amount[0]=10;
                     //Also fix the arrow situation
                     data.arrow_id[0]=data.arrow_id[1]=data.bolt_id[0]=data.bolt_id[1]=-1;
@@ -2168,7 +2220,7 @@ void write_cheatsheet(ItemRandoData& data,ItemRandoConfig& config){
         key = key<<32;
         key+=lot.item_id;
         if(enemy_used.find(key)==enemy_used.end()){
-            ss<<data.items.names[lot.item_id]<<" dropped by "<<data.enemy_names[(s32)id]<<"\n\n";
+            ss<<data.items.names[lot.item_id]<<" dropped by "<<data.enemy_names[static_cast<s32>(id)]<<"\n\n";
             enemy_used[key]=1;
         }   
     }
@@ -2460,36 +2512,6 @@ bool unmissable_location_test(){
 
 }
 void find_item_lots_enemies(){
-    std::vector<std::tuple<u64,std::string,std::string>> map_names{
-        {10020000u,"m10_02_00_00","Things Betwixt"},
-        {10040000u,"m10_04_00_00","Majula"},
-        {10100000u,"m10_10_00_00","Forest of Fallen Giants"},
-        {10140000u,"m10_14_00_00","Brightstone Cove Tseldora"},
-        {10150000u,"m10_15_00_00","Aldia's Keep"},
-        {10160000u,"m10_16_00_00","The Lost Bastille & Belfy Luna"},
-        {10170000u,"m10_17_00_00","Harvest Valley & Earthen Peak"},
-        {10180000u,"m10_18_00_00","No-man's Wharf"},
-        {10190000u,"m10_19_00_00","Iron Keep & Belfry Sol"},
-        {10230000u,"m10_23_00_00","Huntsman's Copse & Undead Purgatory"},
-        {10250000u,"m10_25_00_00","The Gutter & Black Gulch"},
-        {10270000u,"m10_27_00_00","Dragon Aerie & Shrine"},
-        {10290000u,"m10_29_00_00","Majula <=> Shaded Woods"},
-        {10300000u,"m10_30_00_00","Heide's Tower <=> No-man's Wharf"},
-        {10310000u,"m10_31_00_00","Heide's Tower of Flame"},
-        {10320000u,"m10_32_00_00","Shaded Woods & Shrine of Winter"},
-        {10330000u,"m10_33_00_00","Doors of Pharros"},
-        {10340000u,"m10_34_00_00","Grave of Saints"},
-        {20100000u,"m20_10_00_00","Giant memories"},
-        {20110000u,"m20_11_00_00","Shrine of Amana"},
-        {20210000u,"m20_21_00_00","Drangleic Castle & Throne"},
-        {20240000u,"m20_24_00_00","Undead Crypt"},
-        {20260000u,"m20_26_00_00","Dragon Memories"},
-        {40030000u,"m40_03_00_00","Dark Chasm of Old"},
-        {50350000u,"m50_35_00_00","Shulva, Sanctum City"},
-        {50360000u,"m50_36_00_00","Brume Tower"},
-        {50370000u,"m50_37_00_00","Frozen Eleum Loyce"},
-        {50380000u,"m50_38_00_00","Memory of the King"}
-    };
     std::filesystem::path folder_path = "build/Params/generator";
     std::filesystem::path names_path = "build/Params/generator_names";
     std::filesystem::path lots_path = "build/Params/ItemLotParam2_Chr.param";
@@ -2531,7 +2553,7 @@ void find_item_lots_enemies(){
     std::vector<std::string> rows;
     for(size_t i = 0;i<v.size();i++){
         const auto& gen=v[i];
-        std::cout<<"Map: "<<std::get<2>(map_names[i])<<'\n';
+        std::cout<<"Map: "<<std::get<2>(common::map_names[i])<<'\n';
         // std::cout<<names[i].size()<<'\n';
         // for(const auto& n:names[i]){
         //     std::cout<<n.first<<" "<<n.second<<'\n';
